@@ -34,7 +34,7 @@ A [Copier](https://copier.readthedocs.io/) template for modern Python projects. 
 
 ### Prerequisites
 
-- Python 3.13+
+- Python 3.14+
 - [Copier](https://copier.readthedocs.io/) (`uv tool install copier`)
 
 ### Generate a New Project
@@ -58,7 +58,7 @@ Copier will ask you a series of questions to customize your project:
 | `author_name` | Author's full name | - |
 | `author_email` | Author's email | - |
 | `github_username` | GitHub username/organization | - |
-| `python_version` | Minimum Python version and development, CI, and Docker interpreter | 3.14 |
+| `python_version` | Minimum Python version and the interpreter in `.python-version` and Docker | 3.14 |
 | `license` | Project license | MIT |
 | `include_docker` | Include Docker support | Yes |
 | `include_github_actions` | Include GitHub Actions workflows | Yes |
@@ -177,8 +177,8 @@ uv run --locked poe generate
 This creates a test project at `/tmp/test-project`. Use a fresh destination.
 
 `pyproject.toml` sets the minimum uv version; any newer uv works.
-Generated projects keep Python 3.14 as the default and offer 3.13 and 3.15.
-Tests validate generated projects on all three interpreters.
+Generated projects default to Python 3.14 and also offer 3.15.
+Tests validate generated projects on both interpreters.
 
 ```bash
 uv run --locked poe validate  # Non-mutating checks and template tests

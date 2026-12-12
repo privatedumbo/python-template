@@ -5,7 +5,7 @@ description = "A Copier template for Python projects with UV, Ruff, Mypy, and Py
 readme = "README.md"
 license = { text = "MIT" }
 authors = [ { name = "Franco Bocci", email = "francogbocci@gmail.com" } ]
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = []
 
 [dependency-groups]
@@ -29,7 +29,7 @@ addopts = "--import-mode=importlib"
 markers = ["docker: builds and runs generated images (requires Docker)"]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py314"
 output-format = "full"
 line-length = 88
 # Exclude template directory from linting (it contains Jinja templates)

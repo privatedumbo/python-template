@@ -172,6 +172,24 @@ def test_template_generates_github_actions_when_enabled(
     assert (tmp_path / ".github" / "actions" / "validation" / "action.yaml").exists()
 
 
+def test_workflows_take_python_from_python_version_file(
+    template_path: Path, default_answers: dict[str, str | bool], tmp_path: Path
+) -> None:
+    run_copy(
+        str(template_path),
+        tmp_path,
+        data=default_answers,
+        unsafe=True,
+        vcs_ref="HEAD",
+    )
+
+    assert (tmp_path / ".python-version").read_text().strip() == "3.14"
+    for workflow in (tmp_path / ".github").rglob("*.yaml"):
+        content = workflow.read_text()
+        assert "python-version:" not in content, workflow
+        assert "3.14" not in content, workflow
+
+
 def test_template_skips_github_actions_when_disabled(
     template_path: Path,
     default_answers: dict[str, str | bool],
@@ -314,7 +332,7 @@ def installed_project(
     return tmp_path
 
 
-@pytest.mark.parametrize("python_version", ["3.13", "3.14", "3.15"])
+@pytest.mark.parametrize("python_version", ["3.14", "3.15"])
 @pytest.mark.parametrize("include_postgres", [False, True])
 def test_generated_project_validation_and_entry_point(
     template_path: Path,

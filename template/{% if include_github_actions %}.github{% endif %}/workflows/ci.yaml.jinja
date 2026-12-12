@@ -10,16 +10,11 @@ defaults:
 jobs:
   format-lint-test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["{{ python_version }}"]
 
     steps:
       - name: 🛎️ Checkout
         uses: actions/checkout@v6
 
+      # uv installs the interpreter named in .python-version.
       - name: ✅ validate code
-        env:
-          PY_VERSION: {% raw %}${{ matrix.python-version }}{% endraw %}
-
         uses: ./.github/actions/validation

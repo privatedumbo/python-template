@@ -20,6 +20,10 @@ Commit `uv.lock` with the project. It belongs to this project, not the template.
 For an existing checkout, run `uv run --locked poe setup` using the committed lock.
 Docker builds pin an exact uv version in the `Dockerfile`; Renovate updates it.
 
+Local tooling and CI use the interpreter named in `.python-version`.{% if include_docker %} To change
+it, update that file and the base image in the `Dockerfile`.{% else %} Update that
+file to change it.{% endif %}
+
 Run the application:
 
 ```bash
