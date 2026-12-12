@@ -26,7 +26,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v7
         with:
-          version-file: uv.toml
+          version-file: pyproject.toml
           python-version: "{{ python_version }}"
 
       - name: Update from template
@@ -50,7 +50,7 @@ jobs:
       - name: Install the updated uv version
         uses: astral-sh/setup-uv@v7
         with:
-          version-file: uv.toml
+          version-file: pyproject.toml
           python-version: "{{ python_version }}"
 
       - name: Refresh the project lockfile

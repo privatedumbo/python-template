@@ -3,7 +3,7 @@
 Target Python >= {{ python_version }}. Application code belongs in
 `src/{{ project_slug }}/`; tests belong in `tests/`.
 
-Use uv for dependencies and the version required by `uv.toml`. Create `uv.lock`
+Use uv for dependencies, at or above the minimum set in `pyproject.toml`. Create `uv.lock`
 once after generation, then commit it. Use locked installs and commands for
 validation. Update dependencies and their lockfile together intentionally.
 

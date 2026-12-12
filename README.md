@@ -111,7 +111,6 @@ Let's configure your new project!
     create  .gitignore
     create  .pre-commit-config.yaml
     create  .python-version
-    create  uv.toml
     create  renovate.json
     create  .dockerignore
     create  Dockerfile
@@ -177,7 +176,7 @@ uv run --locked poe generate
 
 This creates a test project at `/tmp/test-project`. Use a fresh destination.
 
-The uv version is pinned in `uv.toml`; install it before running repository tasks.
+`pyproject.toml` sets the minimum uv version; any newer uv works.
 Generated projects keep Python 3.14 as the default and offer 3.13 and 3.15.
 Tests validate generated projects on all three interpreters.
 

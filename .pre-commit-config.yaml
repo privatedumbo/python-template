@@ -32,4 +32,4 @@ repos:
         language: system
         entry: uv run --locked mypy tests
         pass_filenames: false
-        files: '(^|/)(pyproject\.toml|uv\.lock|uv\.toml)$|\.pyi?$'
+        files: '(^|/)(pyproject\.toml|uv\.lock)$|\.pyi?$'

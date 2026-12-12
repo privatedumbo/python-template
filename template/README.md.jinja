@@ -7,7 +7,7 @@ code lives in `src/{{ project_slug }}/`; tests import the installed package.
 
 ## Setup
 
-Install the uv version required by `uv.toml` using your usual uv installer.
+Install uv with your usual installer. `pyproject.toml` sets the minimum version.
 For a newly generated project:
 
 ```bash
@@ -18,7 +18,7 @@ uv run --locked poe setup
 
 Commit `uv.lock` with the project. It belongs to this project, not the template.
 For an existing checkout, run `uv run --locked poe setup` using the committed lock.
-`uv.toml`, the dev dependency, and Docker's uv version are updated together.
+Docker builds pin an exact uv version in the `Dockerfile`; Renovate updates it.
 
 Run the application:
 

@@ -30,17 +30,6 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/(^|\\/)uv\\.toml$/"
-      ],
-      "matchStrings": [
-        "required-version\\s*=\\s*\"==(?<currentValue>[0-9.]+)\""
-      ],
-      "depNameTemplate": "uv",
-      "datasourceTemplate": "pypi"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": [
         "/Dockerfile/"
       ],
       "matchStrings": [

@@ -1,6 +1,7 @@
 """Tests for the Copier template generation."""
 
 import os
+import re
 import subprocess
 import tomllib
 from pathlib import Path
@@ -419,16 +420,22 @@ def test_src_layout_wheel_runs_outside_checkout(installed_project: Path) -> None
 
 
 def test_tool_versions_agree(installed_project: Path, template_path: Path) -> None:
-    config = tomllib.loads((installed_project / "uv.toml").read_text())
-    version = config["required-version"].removeprefix("==")
-    project = tomllib.loads((installed_project / "pyproject.toml").read_text())
-    assert f"uv=={version}" in project["dependency-groups"]["dev"]
-    assert (
-        f"ARG UV_VERSION={version}\n" in (installed_project / "Dockerfile").read_text()
-    )
-    assert (template_path / "uv.toml").read_text() == (
-        installed_project / "uv.toml"
-    ).read_text()
+    def required_uv(directory: Path) -> str:
+        project = tomllib.loads((directory / "pyproject.toml").read_text())
+        required: str = project["tool"]["uv"]["required-version"]
+        return required
+
+    def parse(version: str) -> tuple[int, ...]:
+        return tuple(int(part) for part in version.split("."))
+
+    required = required_uv(installed_project)
+    assert required.startswith(">=")
+    assert required == required_uv(template_path)
+    assert not (installed_project / "uv.toml").exists()
+    dockerfile = (installed_project / "Dockerfile").read_text()
+    match = re.search(r"^ARG UV_VERSION=([0-9.]+)$", dockerfile, re.MULTILINE)
+    assert match is not None
+    assert parse(match.group(1)) >= parse(required.removeprefix(">="))
 
 
 @pytest.mark.docker

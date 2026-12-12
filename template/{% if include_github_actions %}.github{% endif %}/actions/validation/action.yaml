@@ -6,7 +6,7 @@ runs:
     - name: Install the project toolchain
       uses: astral-sh/setup-uv@v7
       with:
-        version-file: uv.toml
+        version-file: pyproject.toml
         python-version: ${{ env.PY_VERSION }}
 
     - name: Install dependencies
