@@ -26,7 +26,7 @@ def default_answers() -> dict[str, str | bool]:
         "author_name": "Test Author",
         "author_email": "test@example.com",
         "github_username": "testuser",
-        "python_version": "3.14",
+        "python_version": "3.15",
         "license": "MIT",
         "include_docker": True,
         "include_github_actions": True,
@@ -183,11 +183,11 @@ def test_workflows_take_python_from_python_version_file(
         vcs_ref="HEAD",
     )
 
-    assert (tmp_path / ".python-version").read_text().strip() == "3.14"
+    assert (tmp_path / ".python-version").read_text().strip() == "3.15"
     for workflow in (tmp_path / ".github").rglob("*.yaml"):
         content = workflow.read_text()
         assert "python-version:" not in content, workflow
-        assert "3.14" not in content, workflow
+        assert "3.15" not in content, workflow
 
 
 def test_template_skips_github_actions_when_disabled(
@@ -226,7 +226,7 @@ def test_template_generates_agents_md(
 
     # Verify Python version is templated
     agents_md = (tmp_path / "AGENTS.md").read_text()
-    assert "3.14" in agents_md
+    assert "3.15" in agents_md
 
 
 def test_template_generates_license_mit(
@@ -463,10 +463,10 @@ def test_tool_versions_agree(installed_project: Path, template_path: Path) -> No
 @pytest.mark.parametrize(
     ("python_version", "license_name", "include_postgres"),
     [
-        ("3.14", "MIT", False),
-        ("3.14", "None", False),
         ("3.15", "MIT", False),
-        ("3.14", "MIT", True),
+        ("3.15", "None", False),
+        ("3.14", "MIT", False),
+        ("3.15", "MIT", True),
     ],
 )
 def test_generated_docker_runs_as_non_root(

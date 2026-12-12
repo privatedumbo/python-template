@@ -89,10 +89,10 @@ python_version:
     Python version
     Sets the minimum supported version and the development interpreter.
     Written to .python-version, which tooling and CI follow, and to the Dockerfile.
-  default: "3.14"
+  default: "3.15"
   choices:
-    "3.14 (recommended)": "3.14"
-    "3.15": "3.15"
+    "3.14": "3.14"
+    "3.15 (recommended)": "3.15"
 
 license:
   type: str

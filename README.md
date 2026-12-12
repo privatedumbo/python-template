@@ -58,7 +58,7 @@ Copier will ask you a series of questions to customize your project:
 | `author_name` | Author's full name | - |
 | `author_email` | Author's email | - |
 | `github_username` | GitHub username/organization | - |
-| `python_version` | Minimum Python version and the interpreter in `.python-version` and Docker | 3.14 |
+| `python_version` | Minimum Python version and the interpreter in `.python-version` and Docker | 3.15 |
 | `license` | Project license | MIT |
 | `include_docker` | Include Docker support | Yes |
 | `include_github_actions` | Include GitHub Actions workflows | Yes |
@@ -97,7 +97,7 @@ Let's configure your new project!
 🎤 GitHub username or organization
    johndoe
 🎤 Python version
-   3.14 (recommended)
+   3.15 (recommended)
 🎤 Project license
    MIT (permissive, simple)
 🎤 Include Docker support?
@@ -177,7 +177,7 @@ uv run --locked poe generate
 This creates a test project at `/tmp/test-project`. Use a fresh destination.
 
 `pyproject.toml` sets the minimum uv version; any newer uv works.
-Generated projects default to Python 3.14 and also offer 3.15.
+Generated projects default to Python 3.15 and also offer 3.14.
 Tests validate generated projects on both interpreters.
 
 ```bash
@@ -185,7 +185,7 @@ uv run --locked poe validate  # Non-mutating checks and template tests
 RUN_DOCKER_TESTS=1 uv run --locked pytest -m docker -v
 ```
 
-Docker tests build and run generated images, including Python 3.15 and the
+Docker tests build and run generated images, including Python 3.14 and the
 no-license option. They also exercise PostgreSQL 18 migrations, data persistence
 across down/up, and destruction of the isolated test database. They require a
 running Docker daemon with Docker Compose.
