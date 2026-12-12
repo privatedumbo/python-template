@@ -38,7 +38,7 @@ uv run --locked poe sync           # Sync dependencies
 uv run --locked poe setup          # Sync + install hooks
 uv run --locked poe format         # Format code with ruff
 uv run --locked poe lint           # Lint with ruff
-uv run --locked poe check          # Type check with mypy
+uv run --locked poe check          # Type check with ty
 uv run --locked poe test           # Run template tests
 uv run --locked poe flc            # Fix lint + Format + Check
 uv run --locked poe flct           # Fix lint + Format + Check + Test
@@ -51,7 +51,7 @@ uv run --locked poe generate       # Generate test project to /tmp
 2. **Manual testing**: `uv run --locked poe generate` - creates project at `/tmp/test-project`
 
 ### Code Quality
-- `tests/` - checked by ruff and mypy
+- `tests/` - checked by ruff and ty
 - `template/` - excluded from linting (contains Jinja templates)
 - Run `uv run --locked poe validate` before committing
 
@@ -59,8 +59,8 @@ uv run --locked poe generate       # Generate test project to /tmp
 
 Tests verify generated projects using `copier.run_copy()` with `unsafe=True` and
 `vcs_ref="HEAD"` so the proposed template is tested. The generated package uses
-`src/` layout. Use the uv version pinned in `uv.toml`; commit lockfile changes
-when updating dependencies.
+`src/` layout. Use a uv version that satisfies `required-version` in
+`pyproject.toml`; commit lockfile changes when updating dependencies.
 
 Run Docker regression tests with
 `RUN_DOCKER_TESTS=1 uv run --locked pytest -m docker -v` when changing packaging or

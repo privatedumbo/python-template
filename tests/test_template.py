@@ -1,6 +1,7 @@
 """Tests for the Copier template generation."""
 
 import os
+import re
 import subprocess
 import tomllib
 from pathlib import Path
@@ -25,7 +26,7 @@ def default_answers() -> dict[str, str | bool]:
         "author_name": "Test Author",
         "author_email": "test@example.com",
         "github_username": "testuser",
-        "python_version": "3.14",
+        "python_version": "3.15",
         "license": "MIT",
         "include_docker": True,
         "include_github_actions": True,
@@ -171,6 +172,24 @@ def test_template_generates_github_actions_when_enabled(
     assert (tmp_path / ".github" / "actions" / "validation" / "action.yaml").exists()
 
 
+def test_workflows_take_python_from_python_version_file(
+    template_path: Path, default_answers: dict[str, str | bool], tmp_path: Path
+) -> None:
+    run_copy(
+        str(template_path),
+        tmp_path,
+        data=default_answers,
+        unsafe=True,
+        vcs_ref="HEAD",
+    )
+
+    assert (tmp_path / ".python-version").read_text().strip() == "3.15"
+    for workflow in (tmp_path / ".github").rglob("*.yaml"):
+        content = workflow.read_text()
+        assert "python-version:" not in content, workflow
+        assert "3.15" not in content, workflow
+
+
 def test_template_skips_github_actions_when_disabled(
     template_path: Path,
     default_answers: dict[str, str | bool],
@@ -207,7 +226,7 @@ def test_template_generates_agents_md(
 
     # Verify Python version is templated
     agents_md = (tmp_path / "AGENTS.md").read_text()
-    assert "3.14" in agents_md
+    assert "3.15" in agents_md
 
 
 def test_template_generates_license_mit(
@@ -313,7 +332,7 @@ def installed_project(
     return tmp_path
 
 
-@pytest.mark.parametrize("python_version", ["3.13", "3.14", "3.15"])
+@pytest.mark.parametrize("python_version", ["3.14", "3.15"])
 @pytest.mark.parametrize("include_postgres", [False, True])
 def test_generated_project_validation_and_entry_point(
     template_path: Path,
@@ -374,7 +393,7 @@ def test_validation_rejects_bad_code_without_repairing_it(
     assert source.read_text() == unformatted
 
 
-def test_mypy_checks_test_code_and_missing_imports(installed_project: Path) -> None:
+def test_ty_checks_test_code_and_missing_imports(installed_project: Path) -> None:
     test = installed_project / "tests" / "test_bad.py"
     test.write_text('value: int = "wrong"\n')
     result = run_command(installed_project, "uv", "run", "--locked", "poe", "check")
@@ -384,6 +403,17 @@ def test_mypy_checks_test_code_and_missing_imports(installed_project: Path) -> N
     result = run_command(installed_project, "uv", "run", "--locked", "poe", "check")
     assert result.returncode != 0
     assert "import-not-found" in result.stdout
+
+
+def test_missing_annotations_are_rejected(installed_project: Path) -> None:
+    source = installed_project / "src" / "test_project" / "untyped.py"
+    source.write_text("def first(a, b):\n    return a\n")
+    result = run_command(
+        installed_project, "uv", "run", "--locked", "poe", "lint-check"
+    )
+    assert result.returncode != 0
+    assert "ANN001" in result.stdout
+    assert "ANN201" in result.stdout
 
 
 def test_stale_lockfile_is_rejected(installed_project: Path) -> None:
@@ -419,16 +449,22 @@ def test_src_layout_wheel_runs_outside_checkout(installed_project: Path) -> None
 
 
 def test_tool_versions_agree(installed_project: Path, template_path: Path) -> None:
-    config = tomllib.loads((installed_project / "uv.toml").read_text())
-    version = config["required-version"].removeprefix("==")
-    project = tomllib.loads((installed_project / "pyproject.toml").read_text())
-    assert f"uv=={version}" in project["dependency-groups"]["dev"]
-    assert (
-        f"ARG UV_VERSION={version}\n" in (installed_project / "Dockerfile").read_text()
-    )
-    assert (template_path / "uv.toml").read_text() == (
-        installed_project / "uv.toml"
-    ).read_text()
+    def required_uv(directory: Path) -> str:
+        project = tomllib.loads((directory / "pyproject.toml").read_text())
+        required: str = project["tool"]["uv"]["required-version"]
+        return required
+
+    def parse(version: str) -> tuple[int, ...]:
+        return tuple(int(part) for part in version.split("."))
+
+    required = required_uv(installed_project)
+    assert required.startswith(">=")
+    assert required == required_uv(template_path)
+    assert not (installed_project / "uv.toml").exists()
+    dockerfile = (installed_project / "Dockerfile").read_text()
+    match = re.search(r"^ARG UV_VERSION=([0-9.]+)$", dockerfile, re.MULTILINE)
+    assert match is not None
+    assert parse(match.group(1)) >= parse(required.removeprefix(">="))
 
 
 @pytest.mark.docker
@@ -438,10 +474,10 @@ def test_tool_versions_agree(installed_project: Path, template_path: Path) -> No
 @pytest.mark.parametrize(
     ("python_version", "license_name", "include_postgres"),
     [
-        ("3.14", "MIT", False),
-        ("3.14", "None", False),
         ("3.15", "MIT", False),
-        ("3.14", "MIT", True),
+        ("3.15", "None", False),
+        ("3.14", "MIT", False),
+        ("3.15", "MIT", True),
     ],
 )
 def test_generated_docker_runs_as_non_root(

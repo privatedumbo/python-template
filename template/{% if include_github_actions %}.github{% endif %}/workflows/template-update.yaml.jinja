@@ -15,8 +15,6 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    env:
-      PY_VERSION: "{{ python_version }}"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -26,8 +24,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v7
         with:
-          version-file: uv.toml
-          python-version: "{{ python_version }}"
+          version-file: pyproject.toml
 
       - name: Update from template
         env:
@@ -50,8 +47,7 @@ jobs:
       - name: Install the updated uv version
         uses: astral-sh/setup-uv@v7
         with:
-          version-file: uv.toml
-          python-version: "{{ python_version }}"
+          version-file: pyproject.toml
 
       - name: Refresh the project lockfile
         run: uv lock

@@ -1,24 +1,26 @@
 [project]
 name = "python-copier-template"
 version = "0.0.1"
-description = "A Copier template for Python projects with UV, Ruff, Mypy, and Pytest."
+description = "A Copier template for Python projects with UV, Ruff, ty, and Pytest."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [ { name = "Franco Bocci", email = "francogbocci@gmail.com" } ]
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = []
 
 [dependency-groups]
 dev = [
     "copier==9.19.1",
-    "mypy==2.4.0",
     "poethepoet==0.49.0",
     "prek==0.5.5",
     "pytest==9.1.1",
     "pytest-cov==7.1.0",
     "ruff==0.17.1",
-    "uv==0.13.1",
+    "ty==1.4.0",
 ]
+
+[tool.uv]
+required-version = ">=0.13.2"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -27,15 +29,15 @@ addopts = "--import-mode=importlib"
 markers = ["docker: builds and runs generated images (requires Docker)"]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py314"
 output-format = "full"
 line-length = 88
 # Exclude template directory from linting (it contains Jinja templates)
 exclude = ["template"]
 
 [tool.ruff.lint]
-# Annotation requirements are enforced by strict mypy.
-select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "PTH", "S", "ARG"]
+# ty does not require annotations, so Ruff's ANN rules do.
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "PTH", "S", "ARG", "ANN"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = [
@@ -48,12 +50,15 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "PTH", "S", "ARG"]
     "PLR2004",  # Magic value used in comparison
 ]
 
-[tool.mypy]
-strict = true
-namespace_packages = true
-explicit_package_bases = true
-plugins = []
-exclude = ["template"]
+[tool.ty.src]
+include = ["tests"]
+
+# ty has no strict flag; these rules approximate it.
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
 
 [tool.poe]
 include = "scripts/app.toml"

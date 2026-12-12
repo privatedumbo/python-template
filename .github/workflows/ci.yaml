@@ -16,11 +16,10 @@ jobs:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
         with:
-          version-file: uv.toml
-          python-version: "3.13"
+          version-file: pyproject.toml
       - name: Install locked template dependencies
         run: uv sync --locked
-      # These tests generate and validate projects on 3.13, 3.14, and 3.15.
+      # These tests generate and validate projects on 3.14 and 3.15.
       - name: Validate template and generated projects
         run: uv run --locked poe validate
 
@@ -35,8 +34,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
         with:
-          version-file: uv.toml
-          python-version: "3.14"
+          version-file: pyproject.toml
       - run: uv sync --locked
       - name: Generate the current template
         run: |
@@ -67,8 +65,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
         with:
-          version-file: uv.toml
-          python-version: "3.14"
+          version-file: pyproject.toml
       - run: uv sync --locked
       - name: Build and run generated images
         run: uv run --locked pytest -m docker -v

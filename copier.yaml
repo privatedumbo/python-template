@@ -13,7 +13,7 @@ _message_before_copy: |
   This template creates a modern Python project with:
   • uv for fast dependency management
   • Ruff for linting and formatting
-  • mypy for type checking
+  • ty for type checking
   • pytest for testing
   • prek for commit hooks
 
@@ -88,12 +88,11 @@ python_version:
   help: |
     Python version
     Sets the minimum supported version and the development interpreter.
-    Uses the same version for tooling, CI, and Docker, where included.
-  default: "3.14"
+    Written to .python-version, which tooling and CI follow, and to the Dockerfile.
+  default: "3.15"
   choices:
-    "3.13": "3.13"
-    "3.14 (recommended)": "3.14"
-    "3.15": "3.15"
+    "3.14": "3.14"
+    "3.15 (recommended)": "3.15"
 
 license:
   type: str

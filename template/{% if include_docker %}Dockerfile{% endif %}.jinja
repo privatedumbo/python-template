@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG UV_VERSION=0.13.1
+ARG UV_VERSION=0.13.9
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 FROM python:{{ python_version }}-slim-bookworm AS base
 
@@ -11,11 +11,10 @@ WORKDIR /app
 # Cache dependencies independently of application source changes.
 RUN --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock \
-    --mount=type=bind,source=uv.toml,target=uv.toml \
     --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
     uv sync --locked --no-default-groups --no-install-project
 
-COPY pyproject.toml uv.lock uv.toml README.md ./
+COPY pyproject.toml uv.lock README.md ./
 {% if license != 'None' -%}
 COPY LICENSE ./
 {% endif -%}

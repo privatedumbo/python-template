@@ -2,12 +2,12 @@
 
 {{ description }}
 
-Python {{ python_version }}+, uv, Ruff, strict mypy, pytest, and prek. Application
+Python {{ python_version }}+, uv, Ruff, ty, pytest, and prek. Application
 code lives in `src/{{ project_slug }}/`; tests import the installed package.
 
 ## Setup
 
-Install the uv version required by `uv.toml` using your usual uv installer.
+Install uv with your usual installer. `pyproject.toml` sets the minimum version.
 For a newly generated project:
 
 ```bash
@@ -18,7 +18,11 @@ uv run --locked poe setup
 
 Commit `uv.lock` with the project. It belongs to this project, not the template.
 For an existing checkout, run `uv run --locked poe setup` using the committed lock.
-`uv.toml`, the dev dependency, and Docker's uv version are updated together.
+Docker builds pin an exact uv version in the `Dockerfile`; Renovate updates it.
+
+Local tooling and CI use the interpreter named in `.python-version`.{% if include_docker %} To change
+it, update that file and the base image in the `Dockerfile`.{% else %} Update that
+file to change it.{% endif %}
 
 Run the application:
 
@@ -34,7 +38,7 @@ Use `uv run --locked poe <task>`:
 | --- | --- |
 | `lint` | Apply Ruff lint fixes |
 | `format` | Format code |
-| `check` | Strict mypy checks over source and tests |
+| `check` | ty type checks over source and tests |
 | `test` | Fast pytest run |
 | `test-cov` | Tests with branch coverage and an XML report |
 | `flc` | Fix lint, format, and check types |
@@ -43,7 +47,7 @@ Use `uv run --locked poe <task>`:
 | `sync` | Install committed dependency versions |
 | `install-hooks` | Install prek commit hooks |
 
-Prek runs Ruff on changed files and mypy over the project. The conventional
+Prek runs Ruff on changed files and ty over the project. The conventional
 `.pre-commit-config.yaml` format is retained. Run all hooks with
 `uv run --locked prek run --all-files`. CI uses `validate`, so it rejects code
 that needs fixing. `uv add`, `uv remove`, and deliberate dependency upgrades are
