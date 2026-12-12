@@ -32,16 +32,16 @@ packages = ["src/{{ project_slug }}"]
 
 [dependency-groups]
 dev = [
-    "mypy==2.4.0",
     "poethepoet==0.49.0",
     "prek==0.5.5",
     "pytest==9.1.1",
     "pytest-cov==7.1.0",
     "ruff==0.17.1",
+    "ty==1.4.0",
 ]
 
 [tool.uv]
-required-version = ">=0.13.1"
+required-version = ">=0.13.2"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -68,8 +68,8 @@ output-format = "full"
 line-length = 88
 
 [tool.ruff.lint]
-# Annotation requirements are enforced by strict mypy.
-select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "PTH", "S", "ARG"]
+# ty does not require annotations, so Ruff's ANN rules do.
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "PTH", "S", "ARG", "ANN"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = [
@@ -80,10 +80,15 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "PTH", "S", "ARG"]
     "PLR2004",  # Magic value used in comparison
 ]
 
-[tool.mypy]
-strict = true
-plugins = []
-files = ["src", "tests"{% if include_postgres %}, "migrations"{% endif %}]
+[tool.ty.src]
+include = ["src", "tests"{% if include_postgres %}, "migrations"{% endif %}]
+
+# ty has no strict flag; these rules approximate it.
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
 
 [tool.poe]
 include = "scripts/app.toml"

@@ -393,7 +393,7 @@ def test_validation_rejects_bad_code_without_repairing_it(
     assert source.read_text() == unformatted
 
 
-def test_mypy_checks_test_code_and_missing_imports(installed_project: Path) -> None:
+def test_ty_checks_test_code_and_missing_imports(installed_project: Path) -> None:
     test = installed_project / "tests" / "test_bad.py"
     test.write_text('value: int = "wrong"\n')
     result = run_command(installed_project, "uv", "run", "--locked", "poe", "check")
@@ -403,6 +403,17 @@ def test_mypy_checks_test_code_and_missing_imports(installed_project: Path) -> N
     result = run_command(installed_project, "uv", "run", "--locked", "poe", "check")
     assert result.returncode != 0
     assert "import-not-found" in result.stdout
+
+
+def test_missing_annotations_are_rejected(installed_project: Path) -> None:
+    source = installed_project / "src" / "test_project" / "untyped.py"
+    source.write_text("def first(a, b):\n    return a\n")
+    result = run_command(
+        installed_project, "uv", "run", "--locked", "poe", "lint-check"
+    )
+    assert result.returncode != 0
+    assert "ANN001" in result.stdout
+    assert "ANN201" in result.stdout
 
 
 def test_stale_lockfile_is_rejected(installed_project: Path) -> None:

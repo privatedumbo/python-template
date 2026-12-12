@@ -12,8 +12,9 @@ before completing a change. This checks committed code without fixing it.
 For local repairs, `uv run --locked poe flc` fixes lint, formats, and checks types.
 Install commit hooks with `uv run --locked poe install-hooks`.
 
-Strict mypy covers both source and tests. Add annotations and available dependency
-stubs; scope unavoidable untyped-import exceptions to specific dependencies.
+ty checks both source and tests with its stricter rules enabled, and Ruff's `ANN`
+rules require annotations. Add available dependency stubs; scope unavoidable
+suppressions to one line with `# ty: ignore[rule]`.
 
 Use pytest fixtures and isolated temporary directories. Keep installed-package
 imports working without injecting `src` into PYTHONPATH. Test public behavior

@@ -2,7 +2,7 @@
 
 {{ description }}
 
-Python {{ python_version }}+, uv, Ruff, strict mypy, pytest, and prek. Application
+Python {{ python_version }}+, uv, Ruff, ty, pytest, and prek. Application
 code lives in `src/{{ project_slug }}/`; tests import the installed package.
 
 ## Setup
@@ -38,7 +38,7 @@ Use `uv run --locked poe <task>`:
 | --- | --- |
 | `lint` | Apply Ruff lint fixes |
 | `format` | Format code |
-| `check` | Strict mypy checks over source and tests |
+| `check` | ty type checks over source and tests |
 | `test` | Fast pytest run |
 | `test-cov` | Tests with branch coverage and an XML report |
 | `flc` | Fix lint, format, and check types |
@@ -47,7 +47,7 @@ Use `uv run --locked poe <task>`:
 | `sync` | Install committed dependency versions |
 | `install-hooks` | Install prek commit hooks |
 
-Prek runs Ruff on changed files and mypy over the project. The conventional
+Prek runs Ruff on changed files and ty over the project. The conventional
 `.pre-commit-config.yaml` format is retained. Run all hooks with
 `uv run --locked prek run --all-files`. CI uses `validate`, so it rejects code
 that needs fixing. `uv add`, `uv remove`, and deliberate dependency upgrades are

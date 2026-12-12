@@ -13,7 +13,7 @@ _message_before_copy: |
   This template creates a modern Python project with:
   • uv for fast dependency management
   • Ruff for linting and formatting
-  • mypy for type checking
+  • ty for type checking
   • pytest for testing
   • prek for commit hooks
 

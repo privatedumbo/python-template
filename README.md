@@ -3,7 +3,7 @@
 [![Copier](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/master/img/badge/badge-grayscale-inverted-border-orange.json)](https://github.com/copier-org/copier)
 [![CI - Template Validation](https://github.com/privatedumbo/python-template/actions/workflows/ci.yaml/badge.svg)](https://github.com/privatedumbo/python-template/actions/workflows/ci.yaml)
 
-A [Copier](https://copier.readthedocs.io/) template for modern Python projects. Batteries included with UV, Ruff, Mypy, Pytest, and more.
+A [Copier](https://copier.readthedocs.io/) template for modern Python projects. Batteries included with UV, Ruff, ty, Pytest, and more.
 
 ---
 
@@ -14,7 +14,7 @@ A [Copier](https://copier.readthedocs.io/) template for modern Python projects. 
 - 📦 **[UV](https://docs.astral.sh/uv/)** - Ultra-fast Python package manager
 - 🚀 **[Poe the Poet](https://poethepoet.natn.io/)** - Modern task runner
 - 💅 **[Ruff](https://docs.astral.sh/ruff/)** - Lightning-fast linter and formatter
-- 🔍 **[Mypy](https://mypy.readthedocs.io/)** - Static type checker
+- 🔍 **[ty](https://docs.astral.sh/ty/)** - Fast static type checker
 - 🧪 **[Pytest](https://docs.pytest.org/)** - Testing framework with coverage
 
 ### Always Included
@@ -80,7 +80,7 @@ $ copier copy gh:privatedumbo/python-template my-project
 This template creates a modern Python project with:
 • uv for fast dependency management
 • Ruff for linting and formatting
-• mypy for type checking
+• ty for type checking
 • pytest for testing
 • prek for commit hooks
 

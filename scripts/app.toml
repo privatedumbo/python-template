@@ -28,7 +28,7 @@ cmd = "uv run --locked ruff check --no-fix ."
 
 [tool.poe.tasks.check]
 help = "Check types in source and tests."
-cmd = "uv run --locked mypy tests"
+cmd = "uv run --locked ty check"
 
 [tool.poe.tasks.test]
 help = "Run tests."
